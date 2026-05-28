@@ -1,0 +1,25 @@
+http:
+  middlewares:
+    header:
+      headers:
+        customRequestHeaders:
+          X-Traefik-Test: "works_with_HTTP"
+    ipallowlist:
+      ipAllowList:
+        sourceRange:
+          - "192.168.0.0/16"
+          - "10.0.0.0/8"
+          - "172.16.0.0/16"
+    decoy:
+      headers:
+        customRequestHeaders:
+          rev: "1"
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /certs/localdemo.mageekbox.eu.crt
+        keyFile: /certs/localdemo.mageekbox.eu.key
+  certificates:
+    - certFile: /certs/dash.demo.mageekbox.eu.crt
+      keyFile: /certs/dash.demo.mageekbox.eu.key

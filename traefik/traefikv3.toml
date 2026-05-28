@@ -1,0 +1,47 @@
+[log]
+  level = "DEBUG"
+  filePath = "/logs/traefik.log"
+  format   = "json"
+
+[accessLog]
+  filePath = "/logs/access.log"
+  format   = "json"
+  [accessLog.fields]
+    defaultMode = "keep"
+    [accessLog.fields.headers]
+        defaultMode = "keep"
+
+[providers]
+  [providers.swarm]
+    endpoint = "unix:///var/run/docker.sock"
+    exposedByDefault = false
+#  [providers.file]
+#    watch = true
+#    directory = "/dynamic"
+#    debugLogGeneratedTemplate = true
+[providers.http]
+  endpoint = "http://fileserv/config.yaml"
+
+[api]
+  dashboard = true
+  insecure = false
+
+[entryPoints.web]
+  address = ":80"
+[entryPoints.web.http.redirections.entryPoint]
+  to = "websecure"
+  scheme = "https"
+
+[entryPoints.websecure]
+  address = ":443"
+  [entryPoints.websecure.transport]
+    [entryPoints.websecure.transport.respondingTimeouts]
+      idleTimeout = 20
+
+[ping]
+  entryPoint = "websecure"
+
+[certificatesResolvers.letsencrypt.acme]
+  email = "david.blaskow@traefik.io"
+  storage = "/certs/acme.json"
+  [certificatesResolvers.letsencrypt.acme.tlsChallenge]
